@@ -1,0 +1,14 @@
+# Pinned CPU analysis, verification, figure, and manuscript dependencies
+# Verified on Linux Python 3.11.15 (CPU-only, OPENBLAS_NUM_THREADS=1, OMP_NUM_THREADS=2)
+numpy==2.4.6
+pandas==3.0.3
+scipy==1.17.1
+scikit-learn==1.9.0
+pyarrow==24.0.0
+matplotlib==3.10.9
+
+# Optional dependencies required only for full from-scratch raw annotation/GPU scoring:
+# pyBigWig>=0.3.22
+# torch>=2.4.0
+# transformers>=4.44.2
+# huggingface-hub>=0.25.0

@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "beyond-perplexity"
+version = "1.0.0"
+description = "Beyond Perplexity: Functional Sequence Predictability as a Measure of Biological Intelligence"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy==2.4.6",
+    "pandas==3.0.3",
+    "scipy==1.17.1",
+    "scikit-learn==1.9.0",
+    "pyarrow==24.0.0",
+    "matplotlib==3.10.9",
+]
+
+[project.optional-dependencies]
+annotation = [
+    "pyBigWig>=0.3.22",
+]
+gpu-scoring = [
+    "torch>=2.4.0",
+    "transformers>=4.44.2",
+    "huggingface-hub>=0.25.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["code/src"]

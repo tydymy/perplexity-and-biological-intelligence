@@ -1,0 +1,415 @@
+{
+  "generated_utc": "2026-12-16T12:49:52.143756+00:00",
+  "mode": "full",
+  "output_tables_dir": "results/tables",
+  "bootstrap_mode": "paired_site_and_paired_variant",
+  "mc_permutation_formula": "(b + 1) / (M + 1) for n > 8 (M = 20000); exact n! for n <= 8",
+  "coverage_guard_min": 0.99,
+  "n_bootstrap": 2000,
+  "n_bootstrap_f6": 1000,
+  "n_perm_mc": 20000,
+  "elapsed_seconds": 69.57,
+  "overall_status": "PASS",
+  "audits": {
+    "random_site_overlap": {
+      "autosomes_only": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22"
+      ],
+      "n_random_sites": 3000,
+      "n_tables_checked": 8,
+      "total_coordinate_overlaps": 0,
+      "table": "table_audit_random_site_overlap.csv"
+    },
+    "missing_score_complete_case": {
+      "coverage_guard_threshold": 0.99,
+      "mendel_n_missing_all15": 0,
+      "clinvar_n_missing_non_nt": 0,
+      "clinvar_n_missing_nt": 2,
+      "clinvar_missing_frac_nt": 0.000704,
+      "max_abs_delta_auroc_impute_vs_drop": 0.000179,
+      "table": "table_audit_missing_complete_case.csv"
+    },
+    "splice_donor_unmasked_clinvar_paired": {
+      "R2_fn": 0.9766,
+      "R2_fn_CI": [
+        0.9581,
+        0.9862
+      ],
+      "R2_diff": 0.2452,
+      "R2_diff_CI": [
+        0.204,
+        0.3024
+      ],
+      "p_mc_r_fn": 4.999750012499375e-05
+    }
+  },
+  "checks": [
+    {
+      "id": 1,
+      "name": "Matched context & scoring conventions",
+      "status": "PASS",
+      "table": "table_check1_protocol.csv",
+      "evidence": {
+        "n_models_checked": 20,
+        "n_context_matched": 20,
+        "nt_contexts_bp": [
+          5994
+        ],
+        "hyena_long_contexts_bp": [
+          8192
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "name": "Mathematical verification of geometric strand averaging & bits/nt",
+      "status": "PASS",
+      "table": "table_check2_strand_math.csv",
+      "evidence": {
+        "n_autoregressive_parquets": 18,
+        "n_passed": 18,
+        "max_sum_err_all": 1.210719347000122e-07,
+        "max_sum_err_both": 4.440892098500626e-16,
+        "min_p_geom": 3.9727574809570636e-05,
+        "max_llr_identity_err": 5.329070518200751e-15,
+        "min_s_ref_bits": 0.0004418114708222968
+      }
+    },
+    {
+      "id": 3,
+      "name": "Site & capability sample completeness",
+      "status": "PASS",
+      "table": "table_F2_site_classes.csv, table_F3_summary.csv",
+      "evidence": {
+        "expected_prespec_sites": 24000,
+        "expected_random_sites": 3000,
+        "expected_clinvar_heldout": 2841,
+        "expected_mendel_heldout": 1240,
+        "min_prespec_coverage_indep14": 1.0,
+        "min_random_coverage_indep14": 1.0,
+        "min_clinvar_coverage_indep14": 0.999296,
+        "min_mendel_coverage_indep14": 1.0,
+        "evo2_7b_neardup_prespec_sites": 2400
+      }
+    },
+    {
+      "id": 4,
+      "name": "Repeat-matched (unmasked) vs unmatched audit",
+      "status": "PASS",
+      "table": "table_S3_repeat_matched.csv",
+      "evidence": {
+        "control_neutral_max_softmasked_frac": 0.0,
+        "control_repeat_min_softmasked_frac": 1.0,
+        "enhancer_dELS_softmasked_frac": 0.3225,
+        "max_repeat_inflation_enhancer_bits": 0.2152,
+        "max_repeat_inflation_enhancer_model": "nucleotide-transformer-v2-500m-multi-species",
+        "max_repeat_inflation_regulatory_bits": 0.1064,
+        "max_repeat_inflation_regulatory_model": "nucleotide-transformer-v2-500m-multi-species"
+      }
+    },
+    {
+      "id": 5,
+      "name": "Strand aggregation & published score validation",
+      "status": "PASS",
+      "table": "table_S2_validation_and_strands.csv",
+      "evidence": {
+        "evo2_7b_base_clinvar_ho_arith": 0.7711,
+        "evo2_7b_base_clinvar_ho_geom": 0.8258,
+        "evo2_7b_base_clinvar_ho_spearman_vs_rel7B": 0.6265,
+        "nt25b_clinvar_ho_token_minus_released": -0.0157,
+        "nt25b_clinvar_ho_token_spearman_vs_released": 0.796,
+        "esm2_proteingym_max_abs_diff_vs_released": 0.001067
+      }
+    },
+    {
+      "id": 6,
+      "name": "Correlations, exact permutations & 2,000-draw bootstrap CIs",
+      "status": "PASS",
+      "table": "table_S5_correlations.csv",
+      "evidence": {
+        "all14_clinvar_R2_fn": 0.9339,
+        "all14_clinvar_R2_fn_CI": [
+          0.9064,
+          0.9544
+        ],
+        "all14_clinvar_R2_gw": 0.7313,
+        "all14_clinvar_R2_gw_CI": [
+          0.6673,
+          0.7741
+        ],
+        "all14_clinvar_R2_diff": 0.2026,
+        "all14_clinvar_R2_diff_CI": [
+          0.1445,
+          0.2774
+        ],
+        "all14_mendel_R2_fn": 0.9354,
+        "all14_mendel_R2_gw": 0.6765,
+        "all14_mendel_R2_diff": 0.259,
+        "all14_mendel_R2_diff_CI": [
+          0.1239,
+          0.4028
+        ],
+        "fam5_clinvar_R2_fn_vs_gw": [
+          0.923,
+          0.8082
+        ],
+        "fam5_clinvar_R2_diff_CI": [
+          0.0568,
+          0.1798
+        ],
+        "fam5_clinvar_rho_gw_CI": [
+          1.0,
+          1.0
+        ],
+        "fam5_mendel_R2_fn_vs_gw": [
+          0.966,
+          0.8895
+        ],
+        "splice_donor_unm_clinvar_R2_fn": 0.9766,
+        "splice_donor_unm_clinvar_R2_fn_CI": [
+          0.9581,
+          0.9862
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "name": "Influential-checkpoint & family leave-one-out sensitivity",
+      "status": "PASS",
+      "table": "table_S4_sensitivity_loo.csv",
+      "evidence": {
+        "n_regimes_per_axis": 11,
+        "clinvar_R2_fn_vs_gw_by_regime": {
+          "all_14": {
+            "R2_fn": 0.9339,
+            "R2_gw": 0.7313,
+            "rho_fn": 0.6484,
+            "rho_gw": 0.8198
+          },
+          "excl_GPN_MSA": {
+            "R2_fn": 0.8674,
+            "R2_gw": 0.4981,
+            "rho_fn": 0.5604,
+            "rho_gw": 0.7747
+          },
+          "excl_Evo2": {
+            "R2_fn": 0.9131,
+            "R2_gw": 0.7748,
+            "rho_fn": 0.5604,
+            "rho_gw": 0.7747
+          },
+          "excl_GPN_MSA_and_Evo2": {
+            "R2_fn": 0.8049,
+            "R2_gw": 0.4869,
+            "rho_fn": 0.4406,
+            "rho_gw": 0.7133
+          },
+          "excl_HyenaDNA": {
+            "R2_fn": 0.9531,
+            "R2_gw": 0.7986,
+            "rho_fn": 0.95,
+            "rho_gw": 0.95
+          },
+          "excl_NT_v1_human": {
+            "R2_fn": 0.9311,
+            "R2_gw": 0.7359,
+            "rho_fn": 0.7622,
+            "rho_gw": 0.7902
+          },
+          "5_family_units": {
+            "R2_fn": 0.923,
+            "R2_gw": 0.8082,
+            "rho_fn": 1.0,
+            "rho_gw": 1.0
+          },
+          "4_family_units_excl_GPN_MSA": {
+            "R2_fn": 0.8625,
+            "R2_gw": 0.701,
+            "rho_fn": 1.0,
+            "rho_gw": 1.0
+          },
+          "4_family_units_excl_Evo2": {
+            "R2_fn": 0.9157,
+            "R2_gw": 0.9576,
+            "rho_fn": 1.0,
+            "rho_gw": 1.0
+          },
+          "Evo2_with_released_capability": {
+            "R2_fn": 0.9388,
+            "R2_gw": 0.7211,
+            "rho_fn": 0.6484,
+            "rho_gw": 0.8198
+          },
+          "5_family_units_Evo2_released": {
+            "R2_fn": 0.9304,
+            "R2_gw": 0.7855,
+            "rho_fn": 1.0,
+            "rho_gw": 1.0
+          }
+        },
+        "mendel_R2_fn_vs_gw_by_regime": {
+          "all_14": {
+            "R2_fn": 0.9354,
+            "R2_gw": 0.6765,
+            "rho_fn": 0.0462,
+            "rho_gw": 0.7846
+          },
+          "excl_GPN_MSA": {
+            "R2_fn": 0.2986,
+            "R2_gw": 0.5377,
+            "rho_fn": -0.1923,
+            "rho_gw": 0.7308
+          },
+          "excl_Evo2": {
+            "R2_fn": 0.9354,
+            "R2_gw": 0.6815,
+            "rho_fn": -0.1923,
+            "rho_gw": 0.7308
+          },
+          "excl_GPN_MSA_and_Evo2": {
+            "R2_fn": 0.1067,
+            "R2_gw": 0.4346,
+            "rho_fn": -0.5175,
+            "rho_gw": 0.6573
+          },
+          "excl_HyenaDNA": {
+            "R2_fn": 0.9787,
+            "R2_gw": 0.8042,
+            "rho_fn": 0.8667,
+            "rho_gw": 0.8667
+          },
+          "excl_NT_v1_human": {
+            "R2_fn": 0.9336,
+            "R2_gw": 0.6764,
+            "rho_fn": 0.0769,
+            "rho_gw": 0.7552
+          },
+          "5_family_units": {
+            "R2_fn": 0.966,
+            "R2_gw": 0.8895,
+            "rho_fn": 0.6,
+            "rho_gw": 0.9
+          },
+          "4_family_units_excl_GPN_MSA": {
+            "R2_fn": 0.4222,
+            "R2_gw": 0.8822,
+            "rho_fn": 0.2,
+            "rho_gw": 0.8
+          },
+          "4_family_units_excl_Evo2": {
+            "R2_fn": 0.9704,
+            "R2_gw": 0.91,
+            "rho_fn": 0.2,
+            "rho_gw": 0.8
+          },
+          "Evo2_with_released_capability": {
+            "R2_fn": 0.9196,
+            "R2_gw": 0.7043,
+            "rho_fn": 0.0462,
+            "rho_gw": 0.7846
+          },
+          "5_family_units_Evo2_released": {
+            "R2_fn": 0.9523,
+            "R2_gw": 0.9077,
+            "rho_fn": 0.6,
+            "rho_gw": 0.9
+          }
+        }
+      }
+    },
+    {
+      "id": 8,
+      "name": "Independent ESM-2 protein ladder recomputation",
+      "status": "PASS",
+      "table": "table_F1_esm2.csv",
+      "evidence": {
+        "max_abs_diff_L_vs_protein_ladder": 1.5496607330689471e-07,
+        "max_abs_diff_pg_vs_protein_ladder": 1.1102230246251565e-16,
+        "max_abs_diff_cv_vs_clinvar_ladder": 0.0,
+        "L_strictly_decreasing_8M_to_3B": true,
+        "max_abs_diff_pg_vs_released_columns": 0.001067,
+        "esm2_15B_released_pg_spearman": 0.4039
+      }
+    },
+    {
+      "id": 9,
+      "name": "Exploratory biological interpretation (phyloP100way within class)",
+      "status": "PASS",
+      "table": "table_F6_evo2_phylop.csv, table_F6_evo2_binned.csv",
+      "evidence": {
+        "flagged_exploratory": true,
+        "evo2_7b_base_rho_neg_sref_by_class": {
+          "cds1": 0.5922,
+          "cds2": 0.5864,
+          "cds3": 0.4066,
+          "splice_donor": 0.4032,
+          "splice_acceptor": 0.3778,
+          "promoter": 0.3486,
+          "utr5": 0.3416,
+          "utr3": 0.3137,
+          "enhancer_dELS": 0.1366,
+          "conserved_noncoding": -0.1171
+        },
+        "gpn_msa_rho_neg_sref_by_class": {
+          "cds1": 0.8818,
+          "cds2": 0.8765,
+          "cds3": 0.7008,
+          "splice_donor": 0.7588,
+          "splice_acceptor": 0.789,
+          "promoter": 0.7297,
+          "utr5": 0.7055,
+          "utr3": 0.6817,
+          "enhancer_dELS": 0.6068,
+          "conserved_noncoding": 0.4985
+        },
+        "n_decile_bins_total": 50
+      }
+    },
+    {
+      "id": 10,
+      "name": "Supplementary context/token/scaling tables & deliverable completeness",
+      "status": "PASS",
+      "table": "table_S1_context_sensitivity.csv, table_S6_token_vs_marginal.csv, table_F5_scaling.csv",
+      "evidence": {
+        "n_tables_written": 14,
+        "table_row_counts": {
+          "table_check1_protocol.csv": 20,
+          "table_check2_strand_math.csv": 18,
+          "table_F2_site_classes.csv": 195,
+          "table_F3_summary.csv": 15,
+          "table_S3_repeat_matched.csv": 90,
+          "table_S2_validation_and_strands.csv": 81,
+          "table_S5_correlations.csv": 22,
+          "table_S4_sensitivity_loo.csv": 22,
+          "table_F1_esm2.csv": 6,
+          "table_F6_evo2_phylop.csv": 50,
+          "table_F6_evo2_binned.csv": 50,
+          "table_S1_context_sensitivity.csv": 11,
+          "table_S6_token_vs_marginal.csv": 7,
+          "table_F5_scaling.csv": 11
+        }
+      }
+    }
+  ]
+}

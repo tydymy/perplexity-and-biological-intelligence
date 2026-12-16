@@ -1,0 +1,24 @@
+# Environment used for every analysis in this repository (Linux aarch64, Python 3.12).
+# Create with:  micromamba create -f environment.yml   (or conda env create -f environment.yml)
+name: variant-fi
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.12
+  - numpy=2.5
+  - pandas=3.0
+  - scipy=1.18
+  - scikit-learn=1.9
+  - matplotlib=3.11
+  - pyarrow=25
+  - htslib=1.23          # tabix, for random access to the GPN-MSA score file
+  - pybigwig=0.3.30      # phyloP / phastCons windows (scripts/38)
+  - markdown-it-py=4.2   # manuscript PDF and review page
+  - pytest
+  - pip
+  - pip:
+      - huggingface_hub==1.33.0
+      # Only needed to re-score the Nucleotide Transformer checkpoints (scripts/02, GPU):
+      - torch==2.13.0
+      - transformers==5.19.0

@@ -1,0 +1,9 @@
+target_table,n_random_sites,n_target_unique_positions,n_coordinate_overlaps,passed
+prespec_sites_24k,3000,24000,0,True
+prespec_capability_variants_ho,3000,4059,0,True
+partA_mendel,3000,3354,0,True
+partA_clinvar,3000,5981,0,True
+partA_brca1,3000,1326,0,True
+full_clinvar_variants,3000,48751,0,True
+full_traitgym_mendelian,3000,3354,0,True
+full_sge_variants,3000,8979,0,True
